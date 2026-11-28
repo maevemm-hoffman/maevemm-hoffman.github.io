@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Maeve Hoffman's portfolio of interactive experiments and ideas."
+    />
+    <title>Maeve Hoffman — Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.175/build/three.module.js",
+          "jsm/": "https://cdn.jsdelivr.net/npm/three@0.175/examples/jsm/",
+          "rapier": "https://cdn.skypack.dev/@dimforge/rapier3d-compat"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top">Maeve Hoffman</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero" id="top">
+        <div class="hero-content">
+          <p class="eyebrow">Portfolio</p>
+          <h1>Maeve<br /><span>Hoffman</span></h1>
+          <p class="hero-intro">
+            A collection of experiments, ideas, and things in motion.
+          </p>
+          <a class="text-link" href="#work"
+            >Explore my work <span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </section>
+
+      <section class="section work-section" id="work">
+        <div class="section-inner">
+          <p class="section-label">01 / Selected work</p>
+          <h2>Playful by nature.<br />Built to move.</h2>
+          <article class="project-card">
+            <div>
+              <p class="project-type">Interactive study · Three.js + Rapier</p>
+              <h3>Physics in motion</h3>
+              <p>
+                A pink, ever-changing world of shapes that float, tumble, and
+                respond to your cursor.
+              </p>
+            </div>
+            <span class="project-number" aria-hidden="true">01</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="section-inner about-grid">
+          <div>
+            <p class="section-label">02 / A little about me</p>
+            <h2>Hi, I’m Maeve.</h2>
+            <p class="about-copy">
+              I like making digital experiences that feel expressive, tactile,
+              and a little unexpected. This portfolio is a growing home for my
+              work and experiments.
+            </p>
+          </div>
+          <div class="contact-card" id="contact">
+            <p class="section-label">03 / Say hello</p>
+            <p>Have an idea or want to work together?</p>
+            <a class="text-link" href="mailto:"
+              >Get in touch <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Maeve Hoffman</span>
+      <span>Made with curiosity and Three.js</span>
+    </footer>
+    <script type="module" src="index.js"></script>
+  </body>
+</html>
