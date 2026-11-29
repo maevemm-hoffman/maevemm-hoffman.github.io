@@ -1,10 +1,10 @@
 import * as THREE from "three";
-import { getBody, getMouseBall } from "./getBodies.js";
+import { getBody, getMouseBall } from "./getBodies.js?v=2";
 import RAPIER from 'rapier';
 import { UltraHDRLoader } from 'jsm/loaders/UltraHDRLoader.js';
 import { FontLoader } from 'jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'jsm/geometries/TextGeometry.js';
-import getLayer from "./getLayer.js";
+import getLayer from "./getLayer.js?v=2";
 const w = window.innerWidth;
 const h = window.innerHeight;
 const scene = new THREE.Scene();
