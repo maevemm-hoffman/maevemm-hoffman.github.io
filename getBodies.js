@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "jsm/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "jsm/geometries/RoundedBoxGeometry.js";
-const sceneMiddle = new THREE.Vector3(0, 0, 0);
 const colorPallete = [
   0xffd6e7,
   0xffb6d2,
@@ -19,13 +18,13 @@ const geometries = [
   // new THREE.IcosahedronGeometry(1.0, 0),
   new THREE.TorusGeometry(0.65, 0.3, 16, 64),
   new THREE.TorusKnotGeometry(0.65, 0.25, 128, 32),
-  new THREE.TetrahedronGeometry(1.0, 0),
   // new THREE.OctahedronGeometry(1.0, 0),
   // new THREE.DodecahedronGeometry(1.0),
 ];
 
 const glbLoader = new GLTFLoader();
-const glbPaths = ["gramaphone.glb", "mazda_mx5.glb", "hurdy-gurdy.glb", "uss_enterprise.glb"];
+const glbPaths = [];
+//const glbPaths = ["gramaphone.glb", "mazda_mx5.glb", "hurdy-gurdy.glb", "uss_enterprise.glb"];
 
 function getNormalizedModelGeometry(model) {
   model.updateMatrixWorld(true);
@@ -114,11 +113,12 @@ function getGeometry(size) {
     
 function getBody(RAPIER, world) {
   const size = 0.5; // 0.1 + Math.random() * 0.25;
-  const range = 12;
   const density = size * 1.0;
-  let x = Math.random() * range - range * 0.5;
-  let y = Math.random() * range - range * 0.5 + 3;
-  let z = Math.random() * range - range * 0.5;
+  const preferredRadius = 0.65 + 1.45 * Math.cbrt(Math.random());
+  const direction = new THREE.Vector3().randomDirection();
+  let x = direction.x * preferredRadius;
+  let y = direction.y * preferredRadius;
+  let z = direction.z * preferredRadius;
   
   let color = colorPallete[Math.floor(Math.random() * colorPallete.length)];
   const geometry = getGeometry(size);
@@ -149,8 +149,8 @@ function getBody(RAPIER, world) {
   // physics
   let rigidBodyDesc = RAPIER.RigidBodyDesc.dynamic()
     .setTranslation(x, y, z)
-    // .setLinearDamping(1)
-    // .setAngularDamping(1);
+    .setLinearDamping(1.5)
+    .setAngularDamping(1.5);
   let rigid = world.createRigidBody(rigidBodyDesc);
   let points = geometry.attributes.position.array;
   let colliderDesc = RAPIER.ColliderDesc.convexHull(points).setDensity(density);
@@ -160,11 +160,14 @@ function getBody(RAPIER, world) {
     rigid.resetForces(true);
     let { x, y, z } = rigid.translation();
     let pos = new THREE.Vector3(x, y, z);
-    let dir = pos.clone().sub(sceneMiddle).normalize();
+    let distance = pos.length();
     let q = rigid.rotation();
     let rote = new THREE.Quaternion(q.x, q.y, q.z, q.w);
     mesh.rotation.setFromQuaternion(rote);
-    rigid.addForce(dir.multiplyScalar(-0.5), true);
+    if (distance > 0.001) {
+      const radialForce = (preferredRadius - distance) * 0.25;
+      rigid.addForce(pos.multiplyScalar(radialForce / distance), true);
+    }
     mesh.position.set(x, y, z);
   }
   return { mesh, rigid, update };
@@ -172,12 +175,18 @@ function getBody(RAPIER, world) {
 
 function getMouseBall(RAPIER, world) {
   const mouseSize = 0.25;
-  const geometry = new THREE.IcosahedronGeometry(mouseSize, 8);
-  const material = new THREE.MeshStandardMaterial({
-    color: 0xff8fbd,
-    emissive: 0x7f3159,
+  const geometry = new THREE.SphereGeometry(mouseSize, 48, 32);
+  const material = new THREE.MeshPhysicalMaterial({
+    color: 0xc94f83,
+    emissive: 0x3d1527,
+    emissiveIntensity: 0.12,
+    metalness: 0.08,
+    roughness: 0.26,
+    clearcoat: 0.7,
+    clearcoatRoughness: 0.18,
   });
   const mouseMesh = new THREE.Mesh(geometry, material);
+
   // RIGID BODY
   let bodyDesc = RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(0, 0, 0)
   let mouseRigid = world.createRigidBody(bodyDesc);
