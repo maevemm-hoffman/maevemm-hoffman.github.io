@@ -10,7 +10,7 @@
   scroll-behavior: smooth;
   --ink: #923177;
   --pink: #c94f83;
-  --muted: #5f5961;
+  --muted: #514a54;
 }
 
 * {
@@ -108,10 +108,6 @@ a {
   transform: translateY(-1px);
 }
 
-.text-link:hover {
-  color: var(--pink);
-}
-
 main {
   position: relative;
   z-index: 1;
@@ -177,15 +173,18 @@ h1 span {
   line-height: 1.6;
 }
 
-.text-link {
+.scroll-cue {
   display: inline-flex;
+  width: 4.5rem;
+  height: 4.5rem;
   align-items: center;
-  gap: 0.65rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25rem;
-  transition: color 160ms ease;
+  justify-content: center;
+  margin-top: 3.5rem;
+}
+
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
 }
 
 .portfolio-section {
@@ -227,28 +226,19 @@ h2 {
   align-items: start;
 }
 
-.photo-placeholder {
-  display: grid;
-  min-height: 20rem;
-  align-content: center;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  border: 1px dashed rgb(103 35 63 / 32%);
+.profile-photo {
+  margin-top: 4rem;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
   border-radius: 1.25rem;
-  background:
-    radial-gradient(ellipse at 70% 20%, rgb(255 255 255 / 85%), transparent 55%),
-    linear-gradient(145deg, rgb(248 217 231 / 82%), rgb(255 247 250 / 90%));
-  color: var(--muted);
-  text-align: center;
 }
 
-.photo-placeholder span {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.photo-placeholder small {
-  line-height: 1.5;
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profile-content {
@@ -258,9 +248,9 @@ h2 {
 
 .about-copy {
   max-width: 48rem;
-  margin: 0;
+  margin: -2.5rem 0 0;
   color: var(--muted);
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: 1.7;
 }
 
@@ -277,6 +267,15 @@ h2 {
   border-radius: 1rem;
   background: rgb(255 255 255 / 86%);
   box-shadow: 0 18px 48px rgb(112 52 85 / 7%);
+}
+
+#about .profile-details > .content-card {
+  padding-top: 1rem;
+}
+
+#about .profile-details > .content-card .placeholder-note {
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .content-card h3,
@@ -299,34 +298,84 @@ h2 {
 .placeholder-note {
   margin: 0.6rem 0 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
+}
+
+.achievement-list {
+  padding-left: 1.2rem;
 }
 
 .profile-details {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.profile-invitation {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
 }
 
-.profile-links p {
-  display: grid;
-  gap: 0.2rem;
-  margin: 0;
+.profile-link {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid rgb(146 49 119 / 55%);
+  border-radius: 999px;
+  background: #fff;
+  color: #2d2a30;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgb(45 42 48 / 10%);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
 
-.profile-links strong {
-  color: var(--ink);
-  font-size: 0.85rem;
+.profile-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  background: #f3e3ec;
+  box-shadow: 0 6px 14px rgb(45 42 48 / 16%);
 }
 
-.profile-links .placeholder-note {
-  margin: 0;
-  font-size: 0.85rem;
+.profile-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.profile-link-primary {
+  min-height: 3.25rem;
+  padding: 0.8rem 1.4rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 18px rgb(146 49 119 / 24%);
+}
+
+.profile-link-primary:hover {
+  transform: translateY(-2px);
+  border-color: #74285f;
+  background: #74285f;
+  color: #fff;
+  box-shadow: 0 10px 22px rgb(146 49 119 / 32%);
 }
 
 .prompt-list {
@@ -344,14 +393,14 @@ h2 {
 .prompt-list dd {
   margin: 0.2rem 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.55;
 }
 
 .evidence-note {
   margin: 1rem 0 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 
@@ -426,12 +475,6 @@ footer {
   .profile-details,
   .next-steps-grid {
     grid-template-columns: 1fr;
-  }
-
-  .photo-placeholder {
-    width: min(100%, 22rem);
-    min-height: 16rem;
-    margin-inline: auto;
   }
 
   .hero-intro {
