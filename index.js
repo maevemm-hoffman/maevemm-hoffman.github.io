@@ -121,6 +121,66 @@ const titleMaterials = [
     clearcoat: 0.45,
   }),
 ];
+const scrollCue = document.querySelector(".scroll-cue");
+if (!(scrollCue instanceof HTMLAnchorElement)) {
+  throw new Error("The hero scroll cue is missing.");
+}
+const scrollCueGroup = new THREE.Group();
+const arrowMaterials = [
+  new THREE.MeshPhysicalMaterial({
+    color: 0xe6a0bd,
+    metalness: 0,
+    roughness: 0.08,
+    transmission: 0.96,
+    thickness: 0.5,
+    ior: 1.45,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    attenuationColor: 0xd96e9f,
+    attenuationDistance: 2,
+  }),
+  new THREE.MeshPhysicalMaterial({
+    color: 0xfff0f5,
+    metalness: 0,
+    roughness: 0.04,
+    transmission: 0.98,
+    thickness: 0.5,
+    ior: 1.45,
+    clearcoat: 1,
+    clearcoatRoughness: 0.025,
+    attenuationColor: 0xd96e9f,
+    attenuationDistance: 2,
+  }),
+];
+const arrowShape = new THREE.Shape();
+arrowShape.moveTo(-0.06, 0.22);
+arrowShape.lineTo(0.06, 0.22);
+arrowShape.lineTo(0.06, -0.05);
+arrowShape.lineTo(0.18, -0.05);
+arrowShape.lineTo(0, -0.25);
+arrowShape.lineTo(-0.18, -0.05);
+arrowShape.lineTo(-0.06, -0.05);
+arrowShape.closePath();
+const arrowGeometry = new THREE.ExtrudeGeometry(arrowShape, {
+  depth: 0.11,
+  bevelEnabled: true,
+  bevelThickness: 0.025,
+  bevelSize: 0.012,
+  bevelSegments: 4,
+});
+arrowGeometry.center();
+scrollCueGroup.add(new THREE.Mesh(arrowGeometry, arrowMaterials));
+scene.add(scrollCueGroup);
+const scrollCueDepth = 3.5;
+const scrollCueBasePosition = new THREE.Vector3();
+const scrollCuePlane = new THREE.Plane(
+  new THREE.Vector3(0, 0, 1),
+  -scrollCueDepth
+);
+const scrollCuePointerPosition = new THREE.Vector3();
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
 const fontResolution = titleFont.data.resolution;
 const titleGlyphs = [];
 const titleLetterSpacing = 0.025;
@@ -196,11 +256,32 @@ function updateTitleLayout() {
   );
 }
 
+function updateScrollCueLayout() {
+  const cueBounds = scrollCue.getBoundingClientRect();
+  const distance = camera.position.z - scrollCueDepth;
+  const visibleHeight =
+    2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const worldPerPixel = visibleHeight / window.innerHeight;
+  const ndcX = (cueBounds.left + cueBounds.width / 2) / window.innerWidth * 2 - 1;
+  const ndcY = 1 - (cueBounds.top + cueBounds.height / 2) / window.innerHeight * 2;
+  const cueHeight = cueBounds.height * worldPerPixel;
+
+  scrollCueGroup.scale.setScalar((cueHeight / 0.5) * 1.6);
+  scrollCueGroup.position.set(
+    ndcX * visibleHeight * camera.aspect / 2,
+    camera.position.y + ndcY * visibleHeight / 2,
+    scrollCueDepth
+  );
+  scrollCueBasePosition.copy(scrollCueGroup.position);
+}
+
 updateTitleLayout();
+updateScrollCueLayout();
 
 function handleScroll() {
   updateCameraScrollOffset();
   updateTitleLayout();
+  updateScrollCueLayout();
   updateHeaderScrollState();
 }
 window.addEventListener("scroll", handleScroll, { passive: true });
@@ -285,12 +366,52 @@ function updateTitleInteraction() {
   }
 }
 
+function updateScrollCueInteraction() {
+  raycaster.setFromCamera(pointerPos, camera);
+  const pointerPosition = raycaster.ray.intersectPlane(
+    scrollCuePlane,
+    scrollCuePointerPosition
+  );
+  if (!pointerPosition) {
+    return;
+  }
+
+  const dx = scrollCueBasePosition.x - pointerPosition.x;
+  const dy = scrollCueBasePosition.y - pointerPosition.y;
+  const distance = Math.hypot(dx, dy);
+  const influenceRadius = 1.05;
+  const influence = THREE.MathUtils.smoothstep(
+    influenceRadius - distance,
+    0,
+    influenceRadius
+  );
+  const directionX = distance > 0.001 ? dx / distance : 0;
+  const directionY = distance > 0.001 ? dy / distance : 0;
+  const targetX = scrollCueBasePosition.x + directionX * influence * 0.065;
+  const targetY = scrollCueBasePosition.y + directionY * influence * 0.065;
+  const targetZ = scrollCueBasePosition.z + influence * 0.035;
+
+  scrollCueGroup.position.x += (targetX - scrollCueGroup.position.x) * 0.18;
+  scrollCueGroup.position.y += (targetY - scrollCueGroup.position.y) * 0.18;
+  scrollCueGroup.position.z += (targetZ - scrollCueGroup.position.z) * 0.18;
+  scrollCueGroup.rotation.x +=
+    (directionY * influence * 0.14 - scrollCueGroup.rotation.x) * 0.16;
+  scrollCueGroup.rotation.y +=
+    (-directionX * influence * 0.14 - scrollCueGroup.rotation.y) * 0.16;
+}
+
 function animate() {
   requestAnimationFrame(animate);
   world.step();
   handleRaycast();
   mouseBall.update(mousePos);
   updateTitleInteraction();
+  if (prefersReducedMotion.matches) {
+    scrollCueGroup.position.copy(scrollCueBasePosition);
+    scrollCueGroup.rotation.set(0, 0, 0);
+  } else {
+    updateScrollCueInteraction();
+  }
   // renderDebugView();
   bodies.forEach(b => b.update());
   renderer.render(scene, camera);
@@ -304,6 +425,7 @@ function handleWindowResize () {
   renderer.setSize(window.innerWidth, window.innerHeight);
   updateCameraScrollOffset();
   updateTitleLayout();
+  updateScrollCueLayout();
 }
 window.addEventListener('resize', handleWindowResize, false);
 
