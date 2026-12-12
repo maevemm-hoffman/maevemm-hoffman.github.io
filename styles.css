@@ -477,6 +477,14 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .profile-photo {
+    margin-top: 0;
+  }
+
+  .about-copy {
+    margin-top: 0;
+  }
+
   .hero-intro {
     max-width: 19rem;
     margin-top: 2rem;
