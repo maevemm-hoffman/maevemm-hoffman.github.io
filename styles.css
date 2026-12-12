@@ -254,6 +254,11 @@ h2 {
   line-height: 1.7;
 }
 
+.learn-more {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--muted);
+}
+
 .content-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
