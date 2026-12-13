@@ -479,6 +479,30 @@ h2 {
   margin-top: 1.5rem;
 }
 
+.career-connect-photo {
+  margin: 1.5rem 0 0;
+  overflow: hidden;
+  border: 1px solid rgb(68 36 59 / 12%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 86%);
+  box-shadow: 0 18px 48px rgb(112 52 85 / 7%);
+}
+
+.career-connect-photo img {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  height: 18rem;
+  object-fit: contain;
+  background: #10142e;
+}
+
+.career-connect-photo figcaption {
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .carousel-viewport {
   overflow: hidden;
 }
