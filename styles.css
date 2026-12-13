@@ -246,17 +246,34 @@ h2 {
   gap: 1.25rem;
 }
 
-.about-copy {
-  max-width: 48rem;
-  margin: -2.5rem 0 0;
+.about-copy,
+.learn-more {
+  width: 100%;
+  max-width: none;
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: 1.7;
 }
 
-.learn-more {
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+.about-copy {
+  margin: -2.5rem 0 0;
+}
+
+.next-steps-summary {
+  width: 100%;
+  max-width: none;
   color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+}
+
+.learn-more {
+  margin: 0 0 1rem;
+}
+
+.next-steps-summary {
+  margin: 0 0 1.5rem;
 }
 
 .content-grid {
@@ -289,17 +306,6 @@ h2 {
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 700;
   letter-spacing: -0.025em;
-}
-
-.next-steps-summary {
-  margin-bottom: 1rem;
-}
-
-.next-steps-summary p {
-  max-width: 58rem;
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.7;
 }
 
 .card-kicker {
