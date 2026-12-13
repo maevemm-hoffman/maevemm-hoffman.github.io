@@ -26,7 +26,7 @@
         <a href="#learnMore">LEARN MORE</a>
         <a href="#influences">INFLUENCES</a>
         <a href="#industry">INDUSTRY</a>
-        <a href="#projects">PROJECTS</a>
+        <a href="#projects">ACTIVITIES</a>
         <a href="#development">DEVELOPMENT</a>
         <a href="#next-steps">NEXT STEPS</a>
       </nav>
@@ -211,6 +211,38 @@
               </dl>
             </article>
           </div>
+          <div class="photo-carousel industry-photo-carousel" aria-label="Industry talk and workshop photos">
+            <button class="carousel-arrow carousel-arrow-prev" type="button" aria-label="Previous photo">&#10094;</button>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <figure class="carousel-slide">
+                  <img src="industryImages/eoin.jpg" alt="Eoin O'Brien industry talk" />
+                  <figcaption>Eoin O’Brien</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="industryImages/ciaran and oran.jpg" alt="Óran Fleming and Ciaran Lynch industry talk" />
+                  <figcaption>Óran Fleming and Ciaran Lynch</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="industryImages/birgit penzenstadler.jpg" alt="Birgit Penzenstadler industry talk" />
+                  <figcaption>Birgit Penzenstadler</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="industryImages/george dierberger talk.jpg" alt="George Dierberger industry talk" />
+                  <figcaption>George F. Dierberger</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="industryImages/linkedin workshop.jpg" alt="LinkedIn workshop" />
+                  <figcaption>LinkedIn workshop</figcaption>
+                </figure>
+                <figure class="carousel-slide">
+                  <img src="industryImages/brian flynn.jpg" alt="Brian Flynn Career Connect talk" />
+                  <figcaption>Brian Flynn at Career Connect</figcaption>
+                </figure>
+              </div>
+            </div>
+            <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Next photo">&#10095;</button>
+          </div>
         </div>
       </section>
 
@@ -233,7 +265,7 @@
             <article class="content-card">
               <h3>Career Connect Reflection</h3>
               <dl class="prompt-list">
-                <div><dt>My Expectations</dt><dd>Before attending Career Connect, I wanted to gain a better understanding of the companies operating within the technology industry and explore potential residency opportunities. I was particularly interested in learning how different organisations approach software engineering and what distinguishes their working environments.</dd></div>
+                <div><dt>My Expectations</dt><dd>Before Career Connect, I wanted to gain a better understanding of the companies operating within the technology industry and explore potential residency opportunities. I was particularly interested in learning how different organisations approach software engineering and what distinguishes their working environments.</dd></div>
                 <div><dt>What I Learned</dt><dd>Through the presentations and employer talks, I gained insight into the different ways companies approach business, technology and innovation. One presentation that particularly stood out was from Brian Flynn, founder of Shannonside Capital.</dd></div>
                 <div><dt>An Interaction That Stood Out</dt><dd>Brian Flynn discussed how to evaluate whether a business idea is viable in the long term. He used the restaurant industry as an example, explaining how seeing an existing restaurant succeed might encourage someone else to open a similar business. However, because there are relatively few barriers to entering the restaurant market, increased competition can divide the available customers and dilute the profits of both businesses. This illustrated how an opportunity that initially appears successful may become less attractive as more competitors enter the market.</dd></div>
                 <div><dt>How I’ll Use This Learning</dt><dd>This presentation encouraged me to think beyond the technical aspects of software engineering. While I am interested in developing software and solving technical problems, I now recognise the importance of understanding the business problems behind the products being developed. In future projects, I want to consider not only whether something can be built, but also who needs it, what problem it solves and whether it has long-term value.</dd></div>
@@ -307,7 +339,7 @@ Attending this lecture allowed me to explore a subject outside my usual academic
             <article class="content-card">
               <h3>Development Areas</h3>
               <dl class="prompt-list">
-                <div><dt>Developing My Technical Skills</dt><dd>My most significant development experience this year was working on Hardware Reporter, a Java project completed as part of a team of four. The application was designed to detect whether a computer was running inside a virtual machine by analysing information such as CPU details, PCI and USB devices, kernel modules and memory size.
+                <div><dt>Developing My Technical Skills</dt><dd>My most significant development experience this year was working on the Hardware Reporter, a Java project completed as part of a team of four. The application was designed to detect whether a computer was running inside a virtual machine by analysing information such as CPU details, PCI and USB devices, kernel modules and memory size.
 
 The project challenged me to apply programming knowledge to a practical problem rather than simply completing isolated exercises. I developed a better understanding of how software can gather and interpret hardware information, as well as the importance of combining different sources of evidence to produce a reliable result. Working within a shared codebase also taught me the importance of collaboration, version control and ensuring that individual contributions integrate correctly. I applied this learning by contributing to the application and helping develop its terminal-based report, which displayed the detection results and supporting evidence.
 
@@ -327,7 +359,7 @@ Overall, this year has helped me progress from learning programming concepts tow
                 <ol class="resource-list">
                   <li>
                     <a href="https://www.penguinrandomhouse.com/books/545427/broad-band-by-claire-l-evans/" target="_blank" rel="noopener noreferrer"><strong>Broad Band: The Untold Story of the Women Who Made the Internet – Claire L. Evans</strong></a>
-                    <p><em>Type: Book.</em><br />Explores the often-overlooked contributions of women to the development of computing and the internet. It will give me a greater appreciation of the women who helped shape the technology industry and provide inspiration as I pursue a career in software engineering.</p>
+                    <p><em>Type: Book.</em><br />Explores the contributions of women to the development of computing and the internet. It will give me a greater appreciation of the women who helped shape the technology industry and provide inspiration as I pursue a career in software engineering.</p>
                   </li>
                   <li>
                     <a href="https://tldr.tech/" target="_blank" rel="noopener noreferrer"><strong>TLDR Tech Newsletter</strong></a>
@@ -415,9 +447,7 @@ Overall, this year has helped me progress from learning programming concepts tow
       <a href="#top">Back to top</a>
     </footer>
     <script>
-      const photoCarousel = document.querySelector(".photo-carousel");
-
-      if (photoCarousel) {
+      document.querySelectorAll(".photo-carousel").forEach((photoCarousel) => {
         const carouselTrack = photoCarousel.querySelector(".carousel-track");
         const carouselSlides = Array.from(photoCarousel.querySelectorAll(".carousel-slide"));
         const previousButton = photoCarousel.querySelector(".carousel-arrow-prev");
@@ -453,7 +483,7 @@ Overall, this year has helped me progress from learning programming concepts tow
         photoCarousel.addEventListener("focusout", restartCarouselTimer);
 
         restartCarouselTimer();
-      }
+      });
     </script>
     <script type="module" src="index.js?v=3"></script>
   </body>
