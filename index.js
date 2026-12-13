@@ -429,5 +429,43 @@ function handleWindowResize () {
 }
 window.addEventListener('resize', handleWindowResize, false);
 
+const photoCarousel = document.querySelector('.photo-carousel');
 
+if (photoCarousel) {
+  const carouselTrack = photoCarousel.querySelector('.carousel-track');
+  const carouselSlides = Array.from(photoCarousel.querySelectorAll('.carousel-slide'));
+  const previousButton = photoCarousel.querySelector('.carousel-arrow-prev');
+  const nextButton = photoCarousel.querySelector('.carousel-arrow-next');
+  let carouselIndex = 0;
+  let carouselTimer;
+
+  const showCarouselSlide = (index) => {
+    carouselIndex = (index + carouselSlides.length) % carouselSlides.length;
+    carouselTrack.style.transform = `translateX(-${carouselIndex * 100}%)`;
+  };
+
+  const restartCarouselTimer = () => {
+    window.clearInterval(carouselTimer);
+    carouselTimer = window.setInterval(() => {
+      showCarouselSlide(carouselIndex + 1);
+    }, 3000);
+  };
+
+  previousButton.addEventListener('click', () => {
+    showCarouselSlide(carouselIndex - 1);
+    restartCarouselTimer();
+  });
+
+  nextButton.addEventListener('click', () => {
+    showCarouselSlide(carouselIndex + 1);
+    restartCarouselTimer();
+  });
+
+  photoCarousel.addEventListener('mouseenter', () => window.clearInterval(carouselTimer));
+  photoCarousel.addEventListener('mouseleave', restartCarouselTimer);
+  photoCarousel.addEventListener('focusin', () => window.clearInterval(carouselTimer));
+  photoCarousel.addEventListener('focusout', restartCarouselTimer);
+
+  restartCarouselTimer();
+}
 

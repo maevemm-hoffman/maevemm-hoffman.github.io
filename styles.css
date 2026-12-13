@@ -291,6 +291,17 @@ h2 {
   letter-spacing: -0.025em;
 }
 
+.next-steps-summary {
+  margin-bottom: 1rem;
+}
+
+.next-steps-summary p {
+  max-width: 58rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
 .card-kicker {
   margin: 0 0 0.55rem;
   color: var(--pink);
@@ -312,6 +323,18 @@ h2 {
 }
 
 .profile-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#influences .content-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#influences .content-grid article:last-child {
+  grid-column: 1 / -1;
+}
+
+#next-steps .content-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -426,6 +449,101 @@ h2 {
   margin-top: 2rem;
 }
 
+.resources-column {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.photo-carousel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(68 36 59 / 12%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 86%);
+  box-shadow: 0 18px 48px rgb(112 52 85 / 7%);
+}
+
+.section-photo-carousel {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s ease;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  margin: 0;
+}
+
+.carousel-slide img,
+.carousel-placeholder {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  height: 18rem;
+  background: #10142e;
+}
+
+.carousel-slide img {
+  object-fit: contain;
+  object-position: top;
+  background: #10142e;
+}
+
+.carousel-placeholder {
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid rgb(68 36 59 / 12%);
+  background:
+    linear-gradient(135deg, rgb(201 79 131 / 16%), rgb(255 247 250 / 88%)),
+    #fff;
+  color: var(--pink);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.carousel-slide figcaption {
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 9rem;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 247 250 / 92%);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(68 36 59 / 18%);
+}
+
+.carousel-arrow:hover,
+.carousel-arrow:focus-visible {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+.carousel-arrow-prev {
+  left: 0.75rem;
+}
+
+.carousel-arrow-next {
+  right: 0.75rem;
+}
+
 .resource-list {
   display: grid;
   gap: 0.65rem;
@@ -437,6 +555,18 @@ h2 {
 .resource-list li {
   padding-left: 0.25rem;
   line-height: 1.5;
+}
+
+.resource-list a {
+  color: var(--ink);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.resource-list p {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 footer {
@@ -480,6 +610,18 @@ footer {
   .profile-details,
   .next-steps-grid {
     grid-template-columns: 1fr;
+  }
+
+  #next-steps .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #influences .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #influences .content-grid article:last-child {
+    grid-column: auto;
   }
 
   .profile-photo {
