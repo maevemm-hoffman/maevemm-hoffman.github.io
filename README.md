@@ -82,4 +82,8 @@ In this project, we combine **Three.js** real-time 3D rendering with **Rapier Ph
 
 ## 🧡 Credits
 Created by **Robot Bobby**  
+This project's Three.js structure and implementation are adapted from Robot Bobby's
+[Three.js: Variations on Physics tutorial](https://youtu.be/vi2ud9LNkpA).
+The source template is used under the MIT License; see [LICENSE](LICENSE).
+
 Inspired by the joy of mixing physics, art, and code ✨
